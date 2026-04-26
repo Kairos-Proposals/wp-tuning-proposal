@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WordPress最適化 進め方提案書 | Kairos</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0C0E14;
+  --bg-mid: #141720;
+  --bg-light: #1C2030;
+  --blue: #4A8EF0;
+  --blue-dim: rgba(74,142,240,0.12);
+  --blue-border: rgba(74,142,240,0.28);
+  --green: #3ECFA0;
+  --green-dim: rgba(62,207,160,0.1);
+  --green-border: rgba(62,207,160,0.25);
+  --white: #F0F2F8;
+  --gray: #7A8090;
+  --red-dim: rgba(240,80,80,0.1);
+  --red-border: rgba(240,80,80,0.25);
+  --red: #F05050;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Noto Sans JP',sans-serif; background:var(--bg); color:var(--white); overflow-x:hidden; }
+
+/* HERO */
+.hero {
+  min-height:100vh; display:flex; flex-direction:column; justify-content:center;
+  padding:80px 28px; position:relative; overflow:hidden; background:var(--bg-mid);
+}
+.hero-grid {
+  position:absolute; inset:0; pointer-events:none;
+  background-image: linear-gradient(rgba(74,142,240,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(74,142,240,0.04) 1px, transparent 1px);
+  background-size:40px 40px;
+}
+.hero-glow {
+  position:absolute; width:500px; height:500px; border-radius:50%;
+  background:radial-gradient(circle, rgba(74,142,240,0.07) 0%, transparent 70%);
+  top:-150px; right:-150px; pointer-events:none;
+}
+.hero-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  border:1px solid var(--blue-border); background:var(--blue-dim);
+  padding:5px 14px; font-family:'DM Mono',monospace;
+  font-size:10px; color:var(--blue); letter-spacing:0.14em;
+  text-transform:uppercase; margin-bottom:36px; width:fit-content;
+}
+.hero-badge::before { content:''; width:5px; height:5px; background:var(--green); border-radius:50%; animation:blink 1.5s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+.hero-eyebrow { font-family:'DM Mono',monospace; font-size:11px; color:var(--blue); letter-spacing:0.08em; margin-bottom:14px; }
+.hero h1 { font-family:'Syne',sans-serif; font-size:clamp(28px,7vw,58px); font-weight:800; line-height:1.15; margin-bottom:20px; letter-spacing:-0.02em; }
+.hero h1 .accent { color:var(--blue); }
+.hero-sub { font-size:13px; color:var(--gray); line-height:1.9; max-width:500px; margin-bottom:44px; }
+.hero-stats {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+  background:rgba(255,255,255,0.07); max-width:420px; border-radius:4px; overflow:hidden;
+}
+.stat { background:var(--bg-light); padding:14px 10px; text-align:center; }
+.stat-val { display:block; font-family:'DM Mono',monospace; font-size:18px; color:var(--blue); line-height:1; margin-bottom:5px; }
+.stat-label { font-size:10px; color:var(--gray); line-height:1.4; }
+
+/* SECTION */
+.section { padding:72px 28px; }
+.sec-label { font-family:'DM Mono',monospace; font-size:10px; color:var(--blue); letter-spacing:0.16em; text-transform:uppercase; margin-bottom:10px; }
+.sec-title { font-family:'Syne',sans-serif; font-size:clamp(22px,5vw,34px); font-weight:800; line-height:1.2; margin-bottom:16px; letter-spacing:-0.02em; }
+.sec-body { font-size:14px; line-height:1.9; color:var(--gray); }
+
+/* POLICY */
+.policy { background:var(--bg-light); }
+.policy-cards { display:flex; flex-direction:column; gap:12px; margin-top:28px; }
+.policy-card {
+  display:grid; grid-template-columns:36px 1fr; gap:14px;
+  padding:20px; background:var(--bg-mid);
+  border:1px solid rgba(255,255,255,0.07); border-left:3px solid var(--blue); border-radius:0 4px 4px 0;
+  align-items:start;
+}
+.policy-card.green { border-left-color:var(--green); }
+.policy-card.red { border-left-color:var(--red); }
+.p-icon { font-size:20px; text-align:center; margin-top:1px; }
+.policy-card h3 { font-size:14px; font-weight:700; color:var(--white); margin-bottom:5px; }
+.policy-card p { font-size:13px; color:var(--gray); line-height:1.8; }
+
+/* FLOW */
+.flow { background:var(--bg); }
+.flow-steps { display:flex; flex-direction:column; margin-top:32px; }
+.flow-step { display:grid; grid-template-columns:48px 1fr; gap:14px; padding-bottom:8px; }
+.flow-step:last-child { padding-bottom:0; }
+.flow-left { display:flex; flex-direction:column; align-items:center; }
+.flow-num {
+  width:36px; height:36px; background:var(--blue-dim); border:1px solid var(--blue-border);
+  border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-family:'DM Mono',monospace; font-size:12px; color:var(--blue); flex-shrink:0;
+}
+.flow-line { width:1px; flex:1; background:rgba(255,255,255,0.07); margin-top:6px; min-height:32px; }
+.flow-step:last-child .flow-line { display:none; }
+.flow-content { padding-top:6px; padding-bottom:24px; }
+.flow-step:last-child .flow-content { padding-bottom:0; }
+.flow-content h3 { font-size:14px; font-weight:700; color:var(--white); margin-bottom:5px; }
+.flow-content p { font-size:13px; color:var(--gray); line-height:1.7; }
+.flow-tag {
+  display:inline-flex; align-items:center; gap:5px;
+  font-family:'DM Mono',monospace; font-size:10px;
+  color:var(--green); background:var(--green-dim); border:1px solid var(--green-border);
+  padding:2px 8px; border-radius:2px; margin-top:6px;
+}
+.flow-tag.blue { color:var(--blue); background:var(--blue-dim); border-color:var(--blue-border); }
+.flow-tag.red { color:var(--red); background:var(--red-dim); border-color:var(--red-border); }
+
+/* CHECKLIST */
+.checklist-section { background:var(--bg-light); }
+.checklist { display:flex; flex-direction:column; gap:8px; margin-top:28px; }
+.check-item {
+  display:flex; align-items:flex-start; gap:12px;
+  padding:14px 18px; background:var(--bg-mid);
+  border:1px solid rgba(255,255,255,0.06); border-radius:4px; font-size:13px;
+}
+.check-icon { font-size:14px; flex-shrink:0; margin-top:1px; }
+.check-item span { color:var(--gray); line-height:1.7; }
+.check-item span strong { color:var(--white); font-weight:700; }
+
+/* CAUTION */
+.caution { background:var(--bg); }
+.caution-box {
+  margin-top:24px; padding:20px 22px;
+  background:var(--red-dim); border:1px solid var(--red-border); border-radius:4px;
+}
+.caution-box h3 { font-size:14px; font-weight:700; color:var(--red); margin-bottom:10px; }
+.caution-list { display:flex; flex-direction:column; gap:8px; }
+.caution-item { font-size:13px; color:rgba(240,80,80,0.8); line-height:1.7; display:flex; gap:8px; }
+.caution-item::before { content:'⚠'; flex-shrink:0; }
+
+.caution-ok {
+  margin-top:14px; padding:16px 18px;
+  background:var(--green-dim); border:1px solid var(--green-border); border-radius:4px;
+}
+.caution-ok h3 { font-size:13px; font-weight:700; color:var(--green); margin-bottom:8px; }
+.caution-ok p { font-size:13px; color:rgba(62,207,160,0.8); line-height:1.7; }
+
+/* PORTFOLIO */
+.portfolio { background:var(--bg-light); padding:72px 28px; }
+.portfolio-links { display:flex; flex-direction:column; gap:1px; margin-top:24px; background:rgba(255,255,255,0.06); border-radius:4px; overflow:hidden; }
+.portfolio-link {
+  display:flex; align-items:center; justify-content:space-between;
+  background:var(--bg-mid); padding:16px 20px; text-decoration:none; transition:background 0.2s;
+}
+.portfolio-link:hover { background:var(--bg-light); }
+.portfolio-link h4 { font-size:13px; font-weight:700; color:var(--white); margin-bottom:3px; }
+.portfolio-link p { font-size:11px; color:var(--gray); font-family:'DM Mono',monospace; }
+.p-arrow { color:var(--blue); font-size:16px; }
+
+/* CTA */
+.cta { background:var(--bg-mid); padding:72px 28px; text-align:center; }
+.cta-box {
+  background:var(--bg-light); border:1px solid rgba(255,255,255,0.08);
+  border-radius:6px; padding:36px 24px; margin-top:28px; position:relative; overflow:hidden;
+}
+.cta-box::before {
+  content:''; position:absolute; top:0; left:0; right:0;
+  height:2px; background:linear-gradient(90deg, var(--blue), var(--green));
+}
+.cta-name { font-family:'Syne',sans-serif; font-size:22px; font-weight:800; margin-bottom:4px; }
+.cta-role { font-family:'DM Mono',monospace; font-size:11px; color:var(--gray); margin-bottom:20px; }
+.cta-divider { height:1px; background:rgba(255,255,255,0.08); margin:18px 0; }
+.cta-message { font-size:13px; color:var(--gray); line-height:1.9; }
+
+footer { background:var(--bg); border-top:1px solid rgba(255,255,255,0.06); padding:18px 28px; text-align:center; }
+footer p { font-size:11px; color:rgba(255,255,255,0.2); font-family:'DM Mono',monospace; }
+
+/* PC */
+@media (min-width:768px) {
+  .hero { padding:100px 64px; }
+  .section,.portfolio,.cta { padding:96px 64px; }
+  .policy-cards { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .policy-cards .policy-card:first-child { grid-column:1/-1; }
+  .flow-steps { display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+  .flow-content { padding-bottom:0; }
+  .checklist { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .portfolio-links { display:grid; grid-template-columns:1fr 1fr; gap:1px; }
+  .cta-box { max-width:520px; margin:28px auto 0; padding:48px; }
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-badge">Keikolani 様　制作提案書</div>
+  <div class="hero-eyebrow">WordPress Optimization / Progress Proposal</div>
+  <h1>TODOリストをもとに、<br><span class="accent">安全・確実・迅速</span>に<br>進めます。</h1>
+  <p class="hero-sub">既存のSEO設定・計測環境を一切損なわず、ステージング環境での検証を徹底したうえで本番反映。Kairosが安心感のある作業フローでご対応します。</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-val">SEO</span><span class="stat-label">既存設定を<br>完全維持</span></div>
+    <div class="stat"><span class="stat-val">STG</span><span class="stat-label">ステージングで<br>事前検証</span></div>
+    <div class="stat"><span class="stat-val">TODO</span><span class="stat-label">リストに沿って<br>即対応</span></div>
+  </div>
+</section>
+
+<section class="section policy">
+  <div class="sec-label">Our Policy</div>
+  <h2 class="sec-title">作業にあたって<br>徹底する3つの方針</h2>
+  <p class="sec-body">WordPressの最適化・チューニングは、やり方を誤るとSEO評価・計測環境・ユーザー体験を一瞬で壊します。弊チームが必ず守る方針をお伝えします。</p>
+  <div class="policy-cards">
+    <div class="policy-card">
+      <div class="p-icon">🛡️</div>
+      <div>
+        <h3>既存のSEO・計測環境を絶対に壊さない</h3>
+        <p>GTM・GA4・構造化データ・既存のSEO設定は作業前に全項目を記録・保全します。最適化後も計測タグの動作確認を必ず実施し、数値が変わっていないことを検証してから完了とします。</p>
+      </div>
+    </div>
+    <div class="policy-card green">
+      <div class="p-icon">🧪</div>
+      <div>
+        <h3>ステージング環境で検証してから本番反映</h3>
+        <p>すべての変更はステージング（検証環境）で動作確認・計測確認を完了したうえで本番に反映します。本番サイトへの直接作業は行いません。</p>
+      </div>
+    </div>
+    <div class="policy-card">
+      <div class="p-icon">📋</div>
+      <div>
+        <h3>TODOリストに沿って優先順位を明確に</h3>
+        <p>すでに約50項目のTODOリストが整理されているとのことで、共有いただけましたら工数・優先順位・対応スケジュールを迅速にご提示します。調査コストをかけずにスムーズに着手できます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section flow">
+  <div class="sec-label">Work Flow</div>
+  <h2 class="sec-title">作業の進め方</h2>
+  <p class="sec-body">ご契約後、以下のフローで安全・確実に進めます。各ステップで確認を挟み、リスクを最小化します。</p>
+  <div class="flow-steps">
+    <div class="flow-step">
+      <div class="flow-left"><div class="flow-num">01</div><div class="flow-line"></div></div>
+      <div class="flow-content">
+        <h3>TODOリスト共有・優先順位整理</h3>
+        <p>いただいたTODOリストをもとに、工数・影響範囲・優先度を整理してご提示します。2サイト分の作業順序も含めてご確認いただきます。</p>
+        <span class="flow-tag blue">契約後即日</span>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-left"><div class="flow-num">02</div><div class="flow-line"></div></div>
+      <div class="flow-content">
+        <h3>現状記録・バックアップ取得</h3>
+        <p>作業前にSEO設定・計測タグ・構造化データ・Core Web Vitalsのスコアを記録。万が一の際に戻せる状態を確保します。</p>
+        <span class="flow-tag">安全確保フェーズ</span>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-left"><div class="flow-num">03</div><div class="flow-line"></div></div>
+      <div class="flow-content">
+        <h3>ステージング環境で実装・検証</h3>
+        <p>パフォーマンスチューニング・ソースコード整理・HTML構造改善をステージングで実施。動作確認・計測確認を完了してから次のステップへ。</p>
+        <span class="flow-tag">検証フェーズ</span>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-left"><div class="flow-num">04</div><div class="flow-line"></div></div>
+      <div class="flow-content">
+        <h3>本番反映・効果確認</h3>
+        <p>ステージングで確認済みの内容のみを本番に反映。Core Web Vitals・GTM・GA4の動作を再確認し、改善結果をご報告します。</p>
+        <span class="flow-tag green">完了</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section checklist-section">
+  <div class="sec-label">Capabilities</div>
+  <h2 class="sec-title">対応可能な作業項目</h2>
+  <p class="sec-body">ご提示のTODOリストに記載の作業内容は一通り対応可能です。</p>
+  <div class="checklist">
+    <div class="check-item"><span class="check-icon">✅</span><span><strong>Core Web Vitals最適化</strong><br>LCP・CLS・INP改善、リソース読み込み最適化</span></div>
+    <div class="check-item"><span class="check-icon">✅</span><span><strong>不要リソース停止・整理</strong><br>テンプレートPHP内の不要な読み込みの停止</span></div>
+    <div class="check-item"><span class="check-icon">✅</span><span><strong>メディアファイル最適化</strong><br>画像フォーマット変換・遅延読み込み設定</span></div>
+    <div class="check-item"><span class="check-icon">✅</span><span><strong>HTML構造・マークアップ改善</strong><br>HTML5基準に沿った構造修正</span></div>
+    <div class="check-item"><span class="check-icon">✅</span><span><strong>GTM・GA4・構造化データ保全</strong><br>既存設定を維持したまま作業・確認</span></div>
+    <div class="check-item"><span class="check-icon">✅</span><span><strong>SEO設定・メタ情報の維持</strong><br>既存評価を損なわない慎重な実装</span></div>
+    <div class="check-item"><span class="check-icon">✅</span><span><strong>コンバージョン導線の維持</strong><br>UX・導線を損なわない修正フロー</span></div>
+    <div class="check-item"><span class="check-icon">✅</span><span><strong>2サイト分の対応</strong><br>優先順位・スケジュールを整理して対応</span></div>
+  </div>
+</section>
+
+<section class="section caution">
+  <div class="sec-label">Risk Management</div>
+  <h2 class="sec-title">やらないこと・<br>気をつけること</h2>
+  <p class="sec-body">安全な作業のために、弊チームが必ず避けることをお伝えします。</p>
+  <div class="caution-box">
+    <h3>絶対にやらないこと</h3>
+    <div class="caution-list">
+      <div class="caution-item">本番環境への直接作業（ステージング検証なし）</div>
+      <div class="caution-item">GTM・GA4・構造化データへの無確認変更</div>
+      <div class="caution-item">バックアップなしでの実装着手</div>
+      <div class="caution-item">スコア・計測値の確認なしでの完了報告</div>
+    </div>
+  </div>
+  <div class="caution-ok">
+    <h3>✅ だから安心してお任せいただけます</h3>
+    <p>すでにTODOリストが整理されているこの案件は、弊チームの得意とする「安全・確実・迅速」な進め方が最も活きる環境です。共有いただければ即日で対応計画をご提示できます。</p>
+  </div>
+</section>
+
+<section class="portfolio">
+  <div class="sec-label">Portfolio</div>
+  <h2 class="sec-title">実績・ポートフォリオ</h2>
+  <div class="portfolio-links">
+    <a href="https://writeful.academy/" target="_blank" rel="noopener" class="portfolio-link">
+      <div><h4>Webサイト・HP実装実績</h4><p>writeful.academy</p></div>
+      <span class="p-arrow">→</span>
+    </a>
+    <a href="https://kairos-epsilon.github.io/kairos-portfolio/" target="_blank" rel="noopener" class="portfolio-link">
+      <div><h4>LP・コーポレートサイト実績</h4><p>kairos-portfolio</p></div>
+      <span class="p-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="sec-label" style="text-align:center">Next Step</div>
+  <h2 class="sec-title" style="text-align:center">TODOリストを<br>共有いただければ即動きます</h2>
+  <p class="sec-body" style="text-align:center;max-width:460px;margin:0 auto">工数・優先順位・対応スケジュールを迅速にご提示します。まずはお気軽にお声がけください。</p>
+  <div class="cta-box">
+    <div class="cta-name">渋谷 俊久</div>
+    <div class="cta-role">Web Director / Team Kairos</div>
+    <div class="cta-divider"></div>
+    <p class="cta-message">SEO評価・計測環境を維持しながらの最適化という点で、弊チームの慎重かつ確実な進め方が活きる案件だと感じました。ぜひご一緒できますと幸いです。</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Kairos Web Production Team — Proposal for Keikolani様</p>
+</footer>
+
+</body>
+</html>
